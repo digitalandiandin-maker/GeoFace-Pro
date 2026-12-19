@@ -116,7 +116,7 @@ function kartuPiket(d){
 }
 function kartuWA(D){
   const P=X.peran,k=D.kirim,hariIni=D.data.tgl===hari();
-  const kirimTxt=k.terkirim?'Terkirim '+k.jam+' WIT ('+(k.oleh==='otomatis'?'otomatis':k.oleh==='manual'?'oleh Kaur':'gagal, dikirim ke email cadangan')+')':(k.mode==='manual'?'Belum terkirim — menunggu Kaur menekan Kirim.':'Belum terkirim — otomatis pukul 08.01 WIT.');
+  const kirimTxt=k.terkirim?'Terkirim '+k.jam+' WIT ('+(k.oleh==='otomatis'?'otomatis':k.oleh==='manual'?'oleh Kaur':'gagal, dikirim ke email cadangan')+')':(k.mode==='manual'?'Belum terkirim — menunggu Kaur menekan Kirim.':'Belum terkirim — otomatis pukul '+(k.jamApel||'08.01')+' WIT.');
   const ct=h('textarea',{maxlength:300,placeholder:'Catatan Kaur untuk laporan hari ini (opsional)',disabled:!P.ubah||!hariIni},k.catatan||'');
   const kids=[h('h3',{text:'Laporan WhatsApp'}),h('p',{class:'pk-stat'+(k.terkirim?' ok':''),text:kirimTxt}),h('pre',{class:'pk-pre',text:D.pesan})];
   const aks=[h('button',{type:'button',class:'btn gh sm',onclick:async e=>{try{await navigator.clipboard.writeText(D.pesan);e.target.textContent='Tersalin ✓'}catch(_){pesan('Tidak bisa menyalin otomatis. Pilih teks lalu salin manual.',true)}}},'Salin pesan')];
@@ -124,7 +124,7 @@ function kartuWA(D){
     aks.push(h('button',{type:'button',class:'btn sm',disabled:!hariIni,onclick:()=>{if(confirm(k.terkirim?'Laporan hari ini sudah terkirim. Kirim ulang ke WhatsApp?':'Kirim laporan apel ini ke WhatsApp sekarang?'))aksiApel({action:'rekapKirim',ulang:k.terkirim},'Laporan terkirim ke WhatsApp.')}},k.terkirim?'Kirim ulang':'Kirim ke WhatsApp'));
     kids.push(h('div',{class:'pk-bar'},aks),
       h('div',{class:'pk-bar'},h('span',{class:'muted',text:'Pengiriman:'}),h('div',{class:'pk-seg'},
-        h('button',{type:'button','aria-pressed':k.mode==='otomatis',onclick:()=>aksiApel({action:'rekapMode',mode:'otomatis'},'Mode otomatis 08.01.')},'Otomatis 08.01'),
+        h('button',{type:'button','aria-pressed':k.mode==='otomatis',onclick:()=>aksiApel({action:'rekapMode',mode:'otomatis'},'Mode otomatis '+(k.jamApel||'08.01')+'.')},'Otomatis '+(k.jamApel||'08.01')),
         h('button',{type:'button','aria-pressed':k.mode==='manual',onclick:()=>aksiApel({action:'rekapMode',mode:'manual'},'Mode manual: Kaur yang mengirim.')},'Manual (Kaur)'))),
       ct,h('div',{class:'pk-bar'},h('button',{type:'button',class:'btn gh sm',disabled:!hariIni,onclick:()=>aksiApel({action:'rekapCatatan',catatan:ct.value},'Catatan disimpan.')},'Simpan catatan')),
       !k.grup?h('p',{class:'note',text:'Grup WhatsApp kantor belum diatur (properti WA_GRUP). Laporan hanya ke nomor penerima.'}):null);
