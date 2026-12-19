@@ -1,0 +1,77 @@
+/* GeoFace Pro · Tahap 8: Apel & Piket (berkas baru, tidak mengubah app.css) */
+#v-apel .pk-tabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:9999px;background:var(--card)}
+#v-apel .pk-tabs button{border:0;background:none;color:var(--muted);padding:8px 18px;border-radius:9999px;font-weight:700;cursor:pointer}
+#v-apel .pk-tabs button[aria-selected=true]{background:var(--pri);color:var(--on-pri)}
+#v-apel .pk-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#v-apel .pk-bar .grow{flex:1}
+#v-apel input[type=date],#v-apel input[type=month],#v-apel input[type=text],#v-apel select,#v-apel textarea,#dlgPola input,#dlgPola select{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font:inherit;min-width:0}
+#v-apel textarea{width:100%;resize:vertical;min-height:64px}
+.pk-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pk-k{--c:var(--accent);text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;cursor:pointer;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s;color:var(--ink)}
+.pk-k:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c)}
+.pk-k:hover,.pk-k[aria-pressed=true]{transform:translateY(-2px);border-color:var(--c);box-shadow:0 8px 28px color-mix(in srgb,var(--c) 30%,transparent)}
+.pk-k b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums;font-weight:800}
+.pk-k span{font-size:13px;color:var(--muted)}
+.pk-k.ok{--c:var(--s-ok)}.pk-k.bad{--c:var(--s-bad)}.pk-k.pi{--c:var(--s-travel)}
+.pk-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pk-chip{border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:9999px;padding:5px 12px;font-size:13px;cursor:pointer;font-weight:600}
+.pk-chip[aria-pressed=true]{background:var(--pri);color:var(--on-pri);border-color:var(--pri)}
+.pk-chip i{font-style:normal;opacity:.75;margin-left:4px;font-variant-numeric:tabular-nums}
+.pk-main{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;align-items:start}
+.pk-list{display:grid;gap:6px;max-height:70vh;overflow:auto;padding-right:2px}
+.pk-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card2);align-items:center}
+.pk-row .n{font-weight:700;overflow-wrap:anywhere}
+.pk-row .n small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.pk-row .sub{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;color:var(--muted);align-items:center}
+.pk-row .sub .btn{margin-left:auto}
+.pk-kode{display:inline-block;min-width:26px;text-align:center;padding:1px 8px;border-radius:8px;font-weight:800;font-size:12px;color:var(--ink);background:color-mix(in srgb,var(--c,var(--s-libur)) 24%,transparent);border:1px solid color-mix(in srgb,var(--c,var(--s-libur)) 55%,transparent)}
+.k-P,.pk-c.k-P{--c:var(--s-info)}.k-S,.pk-c.k-S{--c:var(--s-late)}.k-M,.pk-c.k-M{--c:var(--s-travel)}.k-PM,.pk-c.k-PM{--c:var(--s-ok)}.k-L,.pk-c.k-L{--c:var(--s-libur)}
+.pk-grp{display:grid;gap:4px;margin-bottom:12px}
+.pk-grp h4{margin:0;font-size:13px;color:var(--muted);font-weight:700}
+.pk-grp ul{margin:0;padding:0;list-style:none;display:grid;gap:2px;font-size:14px}
+.pk-grp li.h:after{content:" ✓";color:var(--t-ok);font-weight:800}
+.pk-pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;max-height:300px;overflow:auto;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:0}
+.pk-seg{display:inline-flex;border:1px solid var(--line);border-radius:9999px;overflow:hidden}
+.pk-seg button{border:0;background:var(--card2);color:var(--ink);padding:7px 14px;font-weight:600;cursor:pointer}
+.pk-seg button[aria-pressed=true]{background:var(--pri);color:var(--on-pri)}
+.pk-stat{font-size:13px;padding:8px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}
+.pk-stat.ok{border-color:var(--s-ok);color:var(--t-ok)}
+/* jadwal */
+.pk-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);align-items:center}
+.pk-brush{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pk-brush button{border:2px solid transparent;border-radius:10px;padding:6px 12px;font-weight:800;cursor:pointer;color:var(--ink);background:color-mix(in srgb,var(--c,var(--s-libur)) 24%,var(--card2))}
+.pk-brush button[aria-pressed=true]{border-color:var(--ink)}
+.pk-sc{overflow:auto;border:1px solid var(--line);border-radius:14px;max-width:100%}
+.pk-g{border-collapse:separate;border-spacing:0;font-size:12.5px;min-width:100%}
+.pk-g th,.pk-g td{padding:0;border-bottom:1px solid var(--line);text-align:center;height:34px}
+.pk-g thead th{background:var(--card2);position:sticky;top:0;z-index:1;font-weight:700;min-width:30px}
+.pk-g thead th small{display:block;font-weight:500;color:var(--muted);font-size:10.5px;line-height:1}
+.pk-g .w{background:color-mix(in srgb,var(--s-bad) 10%,transparent)}
+.pk-g .ini{box-shadow:inset 2px 0 var(--accent),inset -2px 0 var(--accent)}
+.pk-g th.nm,.pk-g td.nm{position:sticky;left:0;z-index:2;background:var(--card);text-align:left;padding:0 10px;min-width:150px;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-right:1px solid var(--line)}
+.pk-g thead th.nm{background:var(--card2);z-index:3}
+.pk-c{width:100%;height:33px;border:0;background:none;color:var(--ink);font-weight:800;font-size:12px;cursor:default;padding:0}
+.ed .pk-c{cursor:pointer}
+.pk-c[data-k]:not([data-k=""]){background:color-mix(in srgb,var(--c) 32%,transparent)}
+.ed .pk-c:hover{outline:2px solid var(--accent);outline-offset:-2px}
+.pk-x{border:0;background:none;color:var(--t-bad);cursor:pointer;font-size:16px;padding:0 6px}
+.pk-tools{display:flex;gap:2px;justify-content:flex-end;padding:0 4px;white-space:nowrap}
+.pk-tools button{border:0;background:none;color:var(--muted);cursor:pointer;font-weight:700;padding:4px 6px;border-radius:8px}
+.pk-tools button:hover{background:var(--card2);color:var(--ink)}
+.pk-sec h3{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pk-sec h3 .badge{font-size:12px}
+.pk-add{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.pk-add select{flex:1;min-width:160px}
+#dlgPola{border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);padding:20px;width:min(440px,92vw)}
+#dlgPola::backdrop{background:rgba(0,0,0,.5)}
+#dlgPola form{display:grid;gap:12px}
+#dlgPola label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+#dlgPola .ak{display:flex;gap:8px;justify-content:flex-end}
+@media (max-width:900px){.pk-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.pk-main{grid-template-columns:minmax(0,1fr)}.pk-list{max-height:none}}
+@media (prefers-reduced-motion:reduce){.pk-k{transition:none}.pk-k:hover{transform:none}}
+/* Header desktop tetap muat setelah menu Apel ditambahkan */
+@media (min-width:1101px) and (max-width:1400px){
+  nav#nav:has(#navApel:not([hidden])) button{padding:8px 8px;gap:5px}
+  nav#nav:has(#navApel:not([hidden])) ~ .right .prof>button{max-width:140px}
+}
+#v-apel .pk-bar input[type=date],#v-apel .pk-bar input[type=month]{width:auto;flex:0 0 auto}
